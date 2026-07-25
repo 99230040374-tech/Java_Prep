@@ -1,0 +1,468 @@
+Constructor
+---------------------
+> If a class name and method name are same the method is called as constructor
+> Generally Constructor should be public
+> Don't use any return type to a constructor
+> Whenever we create object to a class a constructor invoke automatically.
+> We no need to call a constructor.
+> If you try to call it returns error.
+> Types of constructor:
+1. default 2. parameterized 3. copy constructor 4. private 5. constructor chaining.
+------------------------------------------------------
+class Emp
+{
+public Emp() // default
+{
+System.out.println("From default constructor");
+}
+public Emp(String Ename) // parameterized
+{
+System.out.println("From Parameterized constructor " + Ename);
+}
+}
+class Main
+{
+public static void main(String args[])
+{
+Emp e=new Emp();
+e=new Emp("XYZ");
+}
+}
+-------------------------------------
+Constructor Chaining
+
+> If a constructor calls another constructor , that is constructor chaining.
+> have to use this method within constructor
+> this method used to call another constructor.
+> Till java version 19 this method should as a first statement of a constructor.
+> Java 25 introduces  Flexible Constructor Bodies. Can use this method anywhere within constructor.
+
+Solution:
+class Emp
+{
+public Emp() // step2 
+{
+this("CHARAN SAI"); // Step 3
+System.out.println("Welcome to ABC Solution");
+}
+public Emp(String Ename) // Step 4
+{
+this("IT",200000); // Step 5
+System.out.println("Hi... " + Ename + " , You are appointed");
+}
+public Emp(String dept,int salary) // Step 6
+{
+System.out.println("Department :  "+ dept + "\n your basic salary is : " + salary);
+}
+}
+class Main
+{
+public static void main(String args[])
+{
+Emp e=new Emp(); // step 1
+}
+}
+------------------------------------
+Copy Constructor:
+> If you pass a constructor as a parameter to another constructor , its call copy constructor.
+-----------------------------------
+class Emp
+{
+String ena;
+int sal;
+public Emp(String ename,int salary) 
+{ 
+ena=ename;
+sal=salary;
+System.out.println("Welcome to ABC Solution");
+}
+public Emp(Emp e) 
+{
+System.out.println("Hi... Mr. " + e.ena + " , You are appointed ");
+System.out.println("And your salary with incentive is :  " + (e.sal +50000));
+}
+}
+class Main
+{
+public static void main(String args[])
+{
+Emp e=new Emp("Harsha Reddy",250000);
+Emp e1=new Emp(e); 
+}
+}
+----------------------------------------------
+Access Specifiers:
+It controls the visibility of variables and method of a class.
+
+Types : 1. private , 2. public 3. protected 4. default
+
+import pack1.D;
+
+class A
+{
+int def1;
+private int pri1;
+protected int pro1;
+public int pub1;
+
+void displayA()
+{
+System.out.println("\t\tFrom Class A : ");
+System.out.println("default : " + def1);
+System.out.println("private : " + pri1);
+System.out.println("protected : " + pro1);
+System.out.println("public : " + pub1);
+}
+}
+class B extends A // inherited
+{
+void displayB()
+{
+System.out.println("\t\tFrom Class B : ");
+System.out.println("default : " + def1);
+//System.out.println("private : " + pri1);
+System.out.println("protected : " + pro1);
+System.out.println("public : " + pub1);
+}
+}
+class C
+{
+void displayC()
+{
+A obj1=new A(); // same package non sub class
+System.out.println("\t\tFrom Class C : ");
+System.out.println("default : " + obj1.def1);
+//System.out.println("private : " + obj1.pri1);
+System.out.println("protected : " + obj1.pro1);
+System.out.println("public : " + obj1.pub1);
+}
+}
+class E extends D
+{
+void displayE()
+{
+System.out.println("\t\tFrom Class E : ");
+//System.out.println("default : " + def2);
+//System.out.println("private : " + pri2);
+System.out.println("protected : " + pro2);
+System.out.println("public : " + pub2);
+}
+}
+class F
+{
+void displayF()
+{
+D obj2=new D(); // diff package non sub class
+System.out.println("\t\tFrom Class F : ");
+//System.out.println("default : " + obj2.def2);
+//System.out.println("private : " + obj2.pri2);
+//System.out.println("protected : " + obj2.pro2);
+System.out.println("public : " + obj2.pub2);
+}
+}
+
+class Main
+{
+public static void main(String args[])
+{
+A a=new A();  a.displayA();
+B b=new B(); b.displayB();
+C c=new C(); c.displayC();
+E e=new E(); e.displayE();
+F f=new F(); f.displayF();
+}
+}
+------------------------------------------------
+TCS NQT QUESTION:
+
+Problem Statement
+
+Consider the following series:
+1, 2, 1, 3, 2, 5, 3, 7, 5, 11, 8, 13, 13, 17, ...
+
+This series is formed by combining two different sequences:
+
+The odd positions (1st, 3rd, 5th, ...) contain the Fibonacci sequence.
+The even positions (2nd, 4th, 6th, ...) contain the Prime numbers in ascending order.
+
+Write a Java program to find the Nth term of this series.
+
+Input Format
+A single positive integer N.
+Output Format
+Print only the Nth term of the series.
+Constraints
+1 ≤ N ≤ 1000
+Sample Input 1
+14
+Sample Output 1
+17
+Explanation
+
+The series is:
+
+Position : 1   2   3   4   5   6   7   8   9   10  11  12  13  14
+Value     : 1   2   1   3   2   5   3   7   5   11   8   13  13  17
+
+The 14th term is 17.
+
+Java Solutionimport java.util.Scanner;
+public class Main3 {
+    static int f1 = 1, f2 = 1, f3 = 0,count = 0, num = 2;
+     static void fibonacci() {
+        if (count == 0 || count ==1) {
+            System.out.print(1 + " ");
+            count++;
+        } 
+        else {
+            f3 = f1 + f2;
+            System.out.print(f3 + " ");
+            f1 = f2;
+            f2 = f3;
+        }
+    }
+     static void prime() {
+        while (true) {
+            boolean isPrime = true;
+            for (int i = 2; i <= Math.sqrt(num); i++) {
+                if (num % i == 0) {
+                    isPrime = false;
+                    break;
+                }
+            }
+            if (isPrime) {
+                System.out.print(num + " ");
+                num++;
+                break;
+            }
+            num++;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int N = sc.nextInt();
+        for (int i = 1; i <= N; i++) {
+            if (i % 2 == 1)
+                fibonacci();
+            else
+                prime();
+        }
+    }
+}
+Dry Run
+Input
+N = 14
+
+Since 14 is even
+
+Find the 7th prime number
+
+Prime Numbers
+
+1 → 2
+2 → 3
+3 → 5
+4 → 7
+5 → 11
+6 → 13
+7 → 17
+Output
+17
+Sample Test Cases
+Input
+1
+
+Output
+
+1
+Input
+2
+
+Output
+
+2
+Input
+5
+
+Output
+
+2
+Input
+6
+
+Output
+
+5
+Input
+11
+
+Output
+
+8
+Input
+14
+
+Output
+
+17
+
+This solution has a time complexity of O(F + P√P), where F is the Fibonacci index and P is the value of the required prime. It is efficient enough for typical TCS NQT input sizes.
+=========================================
+Polymorphism
+---------------------
+Same name ,but can use in different form.
+
+1. Static 
+    1. function / method / constructor Overloading
+    2. operator Overloading (java doesn't support)
+
+2. dynamic
+    1. overriding
+========================
+// Sample function overloading
+
+class Emp
+{
+static void meth()
+{
+System.out.println("From default method");
+}
+static void meth(String Ename)
+{
+System.out.println("From single parameter method : " + Ename);
+}
+static void meth(int eno,int sal)
+{
+System.out.println("From Two parameter method : Eno - " + eno + " Sal - " + sal);
+}
+static void meth(float inc,float hra)
+{
+System.out.println("From Two parameter method : Inc - " + inc + " HRA - " + hra);
+}
+}
+public class Main {
+     public static void main(String[] args) {
+     Emp.meth(); 
+     Emp.meth("Ramya");
+     Emp.meth(1001,250000);
+     Emp.meth(12.5F,15.3F);
+     }
+}
+-----------------------------------------
+class Emp
+{
+ void meth()
+{
+System.out.println("From default method");
+}
+ void meth(String Ename)
+{
+System.out.println("From single parameter method : " + Ename);
+}
+ void meth(int eno,int sal)
+{
+System.out.println("From Two parameter method : Eno - " + eno + " Sal - " + sal);
+}
+void meth(float inc,float hra)
+{
+System.out.println("From Two parameter method : Inc - " + inc + " HRA - " + hra);
+}
+}
+public class Main {
+     public static void main(String[] args) {
+     Emp e=new Emp();
+     e.meth(); 
+     e.meth("Raziya");
+     e.meth(1001,250000);
+     e.meth(12.5F,15.3F);
+     }
+}
+--------------------------
+class Emp
+{
+ public Emp()
+{
+System.out.println("From default method");
+}
+ public Emp(String Ename)
+{
+System.out.println("From single parameter method : " + Ename);
+}
+ public Emp(int eno,int sal)
+{
+System.out.println("From Two parameter method : Eno - " + eno + " Sal - " + sal);
+}
+public Emp(float inc,float hra)
+{
+System.out.println("From Two parameter method : Inc - " + inc + " HRA - " + hra);
+}
+}
+public class Main {
+     public static void main(String[] args) {
+     Emp e=new Emp();
+     e=new Emp("Hema");
+     e=new Emp(1001,250000);
+     e=new Emp(12.5F,15.3F);
+     }
+}
+---------------------------------------------------------
+Method Signature Rules (Java): 
+1. Method name 2. Number of arguments 3. Types of arguments - Duplicate Method
+ ❌ Compiler error   
+
+Method Overloading
+Same method name but:
+Different number of arguments → ✅ Overloading
+Same number of arguments but different types → ✅ Overloading
+
+Compiler Checking Order
+> First Checks method name
+> If same → checks number of arguments
+> If same → checks types of arguments
+
+Important Notes
+> Return type does not matter for overloading
+> Access modifiers (public, private, etc.) do not affect overloading
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

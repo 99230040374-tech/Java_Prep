@@ -1,0 +1,258 @@
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter a Sentence : ");
+String txt=sc.nextLine();
+String word[]=txt.split(" ");
+
+// Reverse all characters
+for(int i=txt.length()-1;i>=0;i--)
+{
+System.out.print(txt.charAt(i));
+}
+System.out.println();
+// Reverse word by word
+for(int i=word.length-1;i>=0;i--)
+{
+System.out.print(word[i]+" ");
+}
+System.out.println();
+// Reverse Only each words
+for(int i=0;i<=word.length-1;i++)
+{
+	for(int j=word[i].length()-1;j>=0;j--)
+	{
+	System.out.print(word[i].charAt(j));
+	}
+	System.out.print(" ");
+}
+}
+}
+----------------------------------------------
+// Convert Capital letter to small letter without using toLowerCase predefined 
+import java.util.Scanner;
+class Main
+{
+public static void main(String args[])
+{
+System.out.println('A'+32 + " - " + (char) ('A'+32));
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter a Sentence : ");
+String txt=sc.nextLine(); 
+for(int i=0;i<txt.length();i++)
+{
+if(txt.charAt(i)== ' ')
+System.out.print(" ");
+else
+System.out.print((char)(txt.charAt(i)+32));
+}
+}
+}
+--------------------------------------------
+Toggle case
+
+import java.util.Scanner;
+class Main
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter a Sentence : ");
+String txt=sc.nextLine(); 
+for(int i=0;i<txt.length();i++)
+{
+if(txt.charAt(i)>='A' && txt.charAt(i)<='Z')
+System.out.print((char)(txt.charAt(i)+32) );
+else if(txt.charAt(i)>='a' && txt.charAt(i)<='z')
+System.out.print((char)(txt.charAt(i)-32));
+else if(txt.charAt(i) == ' ')
+System.out.print(" ");
+}
+}
+}
+--------------------------------------------
+// Proper case
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter a Sentence : ");
+String txt=sc.nextLine();
+String word[]=txt.split(" ");
+ 
+for(int i=0;i<=word.length-1;i++)
+{
+	System.out.print(Character.toUpperCase(word[i].charAt(0)));
+	for(int j=1;j<word[i].length();j++)
+	{
+	System.out.print(word[i].charAt(j));
+	}
+	System.out.print(" ");
+}
+}
+}
+------------------------------------------------
+import java.io.Console;
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Console console = System.console();
+
+        String secretWord;
+
+             char[] password = console.readPassword("Enter Secret Word: ");
+            secretWord = new String(password).toUpperCase();
+
+        System.out.println("========== WORD GUESS GAME ==========");
+        System.out.println("Hint:");
+        System.out.println("-> Starting Letter : " + secretWord.charAt(0));
+	System.out.println("-> Ending Letter : " + secretWord.charAt(secretWord.length()-1));  
+	System.out.println("-> Total Letters   : " + secretWord.length());
+
+        System.out.print("\nGuess the Word : ");
+        String guess = sc.next().toUpperCase();
+
+        if (guess.equals(secretWord)) {
+            System.out.println("\nCongratulations!");
+            System.out.println("Correct Answer.");
+            System.out.println("You Won!");
+        } else {
+            System.out.println("\nWrong Guess!");
+            System.out.println("Correct Word : " + secretWord);
+            System.out.println("Better Luck Next Time!");
+        }
+
+        sc.close();
+    }
+}
+-----------------------------------
+// Jumbled letters
+
+import java.io.Console;
+import java.util.Random;
+public class Main {
+    public static void main(String[] args) {
+        Console console = System.console();
+        Random random = new Random();
+        char[] word = console.readPassword("Enter Word: ");
+         for (int i = 0; i < word.length; i++) {
+            word[i] = Character.toUpperCase(word[i]);
+        }
+
+         for (int i = word.length - 1; i > 0; i--) {
+            int j = random.nextInt(i + 1);
+            char temp = word[i];
+            word[i] = word[j];
+            word[j] = temp;
+        }
+
+        for (char ch : word) {
+            System.out.print(ch);
+        }      }}
+----------------------------------------------------
+import java.io.Console;
+public class Main {
+    public static void main(String[] args) {
+        Console console = System.console();
+  	String decoded =" ";
+        char[] word = console.readPassword("Enter Word: ");
+        String s=new String(word);
+        
+         for (int i = 0; i < s.length(); i++) {
+char ch=s.charAt(i);
+ch=(char)(ch-5);  
+decoded+=ch;
+       } 
+            System.out.print("Secret code : " + decoded) ;
+  }}
+/* Cryptography
+1. Encrypt - convert from orignal to some other format 
+2. Decrypt - convert  from some other format to original
+*/
+Exercise: User Signup and Login System (Java)
+Create a Java program that performs the following tasks:
+Create a Signup screen that allows n users to register.
+
+> Accept the following details:
+Username , Password (input should be hidden/invisible using Console.readPassword()).
+> Encrypt the password before storing it.
+
+Create a Login screen.
+> Accept the username and password (password should again be hidden).
+> Encrypt the entered password (or decrypt the stored password, based on your implementation) and validate the credentials.
+
+> If both the username and password match, display: Login Successful
+> Otherwise, display: Invalid Username or Password
+
+Requirements:
+
+Use arrays to store user details.
+Do not store passwords in plain text.
+Implement simple password encryption and decryption logic.
+Use loops and conditional statements for validation.
+Allow login only after all users have completed the signup process.
+=========================================
+codedpad.com
+july13
+-----------------------
+import java.io.Console;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+	Scanner sc=new Scanner(System.in);
+	System.out.println("\t\t----------- Sign Up ----------- ");
+	System.out.print("Enter No : ");
+	int no=sc.nextInt();
+	String uname[]=new String[no];
+	String pass[]=new String[no];
+	Console console = System.console();
+ 	for(int i=0;i<no;i++)
+	{
+	System.out.print("Enter Username " + (i+1) + ":");
+	uname[i]=sc.next();
+        char[] word = console.readPassword("Enter password: ");
+        String s=new String(word);
+	String decoded= "";
+        for (int j = 0; j < s.length(); j++) {
+	char ch=s.charAt(j);
+	ch=(char)(ch-5);  
+	decoded+=ch;
+       }
+        pass[i]=decoded;
+	} 
+	for(int i=0;i<no;i++)
+	{
+	System.out.println(uname[i] + " - " + pass[i]);
+	}           
+	System.out.println("\t\t----------- Sign in ----------- ");
+	System.out.print("Enter User Name : ");
+        String una=sc.next();
+        for(int i=0;i<no;i++)
+	{
+        if(una.equals(uname[i]))
+        {
+           System.out.print("Enter Password : ");
+           String pa=sc.next();
+           if(pa.equals(pass[i]))
+           {
+		System.out.println("Login Success ");
+           }
+	  else
+          {
+         System.out.println("Invalid password");
+           }
+          break;
+      } 
+           	
+	}
+  }}
+------------------------------------------------------------

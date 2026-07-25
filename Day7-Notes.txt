@@ -1,0 +1,284 @@
+OOPS -
+1. class 2. Object 3. Inheritance 4. Polymorphism 5.encapsulation 
+6. abstraction 7. dynamic binding 8. message passing
+c
+Class - User defined datatype
+It contains 3 states- 
+> Attributes / properties / instance variables
+> member method
+> state of class
+-------------------------------------------
+Use OOPS:
+> can write program for real world things
+> reusable
+> resilience to change
+--------------------------------------
+class car
+{
+String carmodel; // attribute / properties / instance
+String color;
+String price;
+}
+class july8
+{
+public static void main(String args[])
+{
+car c=new car();
+c.carmodel="BMW";
+c.color="white";
+c.price="1C";
+System.out.println(c.carmodel + " - " + c.color + "-" + c.price);
+}}
+-------------------------------------------------------------
+1. logic related - ex : Arrays, String , DSA , Number format , pattern programs
+2. Application oriented - OOPS Concepts questions, database connected.
+-------------------------------------------------------------
+Python NLTK Exercises with Solution in w3resource.com
+
+https://www.w3resource.com/python-exercises/nltk/index.php
+-------------------------------------------------------------
+import java.util.Scanner;
+
+class Emp
+{
+String  empid="E100";
+String empname="XYZ"; 
+}
+class july8
+{
+public static void main(String args[])
+{
+System.out.println(new Emp());
+System.out.println(new Emp());
+System.out.println(new Emp().empid);
+System.out.println(new Emp().empname); 
+Emp e=new Emp();
+System.out.println(e);
+System.out.println(e.empid);
+System.out.println(e.empname);
+System.out.println(e);
+}}
+----------------------------------------------
+Arrays with objects
+
+import java.util.Scanner;
+
+class Emp
+{
+String  empid;
+String empname;
+void input(String eid,String ename) 
+{
+empid=eid;
+empname=ename;
+} 
+void display() 
+{
+System.out.println("Emp Id : " + empid + " -  Emp Name : " + empname); 
+}
+}
+class july8
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter No : ");
+int no=sc.nextInt();
+Emp[] e=new Emp[no];
+for(int i=0;i<no;i++)
+{
+e[i]=new Emp();
+System.out.print("Enter Emp ID " + (i+1) + " : ");
+String eid=sc.next();
+System.out.print("Enter Emp Name " + (i+1) + " : ");
+String ena=sc.next();
+e[i].input(eid,ena); 
+}
+for(int i=0;i<no;i++)
+{
+e[i].display();
+}
+}}
+-----------------------------------------------
+Types of class
+1. abstract class
+2. final class
+3. anonymous class
+4. static class
+5. nested  class
+6. private class
+7. singleton class (introduced from java version 8 ) - important in development.
+8. concrete class 
+----------------------------------------------
+11	99230040358	KURUBA BULLE CHARAN	B.Tech	CSE	23S05	99230040358@klu.ac.in	 									
+12	99230040359	LAKKIREDDY BHARATH KUMAR REDDY	B.Tech	CSE	23S05	99230040359@klu.ac.in	 									
+18	99230040368	MANYAM DEEPA	B.Tech	CSE	23S05	99230040368@klu.ac.in 										
+27	99230040378	MUTHUKURI ESWAR GANESH	B.Tech	CSE	23S05	99230040378@klu.ac.in 										
+37	99230040391	PALEPU MOULYA	B.Tech	CSE	23S05	99230040391@klu.ac.in	 									
+38	99230040393	PARIMI HETHINI	B.Tech	CSE	23S05	99230040393@klu.ac.in	 									
+55	99230040411	PUNATI GANESH	B.Tech	CSE	23S05	99230040411@klu.ac.in	 									
+60	99230040418	SANDRA VEDHAVATHI	B.Tech	CSE	23S05	99230040418@klu.ac.in	 
+-----------------------------------------									
+Objective:
+Create a Java program using product class and main class. Create arrays to manage product details and generate a simple bill.
+
+Requirements
+> Create arrays to store details of 5 products:
+Product ID (int) , Product Name (String) , Product Price (double) , Product Quantity (int)
+Read all product details from the user.
+ 
+> Calculate the amount for each product.
+Amount = Price × Quantity
+Display the amount of each product.
+Calculate the Total Bill Amount.
+
+> Apply the following discount:
+If Total Bill ≥ ₹5000 → 20% Discount
+Else If Total Bill ≥ ₹3000 → 15% Discount
+Else If Total Bill ≥ ₹1000 → 10% Discount
+Otherwise → No Discount
+
+> Calculate and display:
+Total Bill
+Discount Amount
+Final Amount to Pay
+
+Sample Output
+--------------- PRODUCT BILL ----------------
+
+ID    Name        Price    Qty    Amount
+---------------------------------------------
+101   Laptop      50000    1      50000
+102   Mouse       500      2      1000
+103   Keyboard    1200     1      1200
+104   Pendrive    700      3      2100
+105   Speaker     1500     2      3000
+
+---------------------------------------------
+Total Bill        : ₹57300.00
+Discount (20%)    : ₹11460.00
+Final Amount      : ₹45840.00
+---------------------------------------------
+abstract class - 
+Can't create an object class. We can use by extend the class.
+
+final class -
+Can't extend a final class into another class. Have to create object directly.
+
+final class is opposite of abstract class.
+both classes maintain security.
+---------------------------------------------
+// private class
+class Emp 
+{
+String  empid="E100";
+String empname="XYZ"; 
+	private class salary
+	{
+	   void method()
+	   {
+		System.out.println("From salary class");
+           }
+	}
+void display() 
+{
+  salary s=new salary();
+  s.method();
+System.out.println("Emp Id : " + empid + 
+                             " -  Emp Name : " + empname); 
+}
+}
+ 
+class july8
+{
+public static void main(String args[])
+{ 
+Emp e=new Emp(); 
+e.display();
+}}
+-----------------------------------------------
+abstract class:
+
+abstract class Emp 
+{
+String  empid="E100";
+String empname="XYZ"; 
+void display() 
+{
+System.out.println("Emp Id : " + empid + 
+                             " -  Emp Name : " + empname); 
+}
+}
+class Manager extends Emp {}
+class july8
+{
+public static void main(String args[])
+{ 
+Manager e=new Manager(); 
+e.display();
+}}
+-------------------------------------------
+final class:
+
+final class Emp 
+{
+String  empid="E100";
+String empname="XYZ"; 
+void display() 
+{
+System.out.println("Emp Id : " + empid + 
+                             " -  Emp Name : " + empname); 
+}
+}
+//class Manager extends Emp {}
+class july8
+{
+public static void main(String args[])
+{ 
+Emp e=new Emp(); 
+e.display();
+}}
+--------------------------------------
+codedpad.com
+july8
+-------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

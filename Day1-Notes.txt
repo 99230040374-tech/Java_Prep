@@ -1,0 +1,256 @@
+What is Program?
+Set of proper instruction are called a program.
+
+What is Project?
+Set of Programs are called a project
+
+Software
+1. System
+
+2. Application
+    1. package	- Notepad , calendar , calc , paint , etc ....
+     (Only readymade option) 
+    2. language - C, java, python , C++ , C# , javascript , SQL , HTML 
+      (By using a language can create new packages and new languages)
+     
+   HTML - 
+What is markup language?
+If any languages support <> ...
+There are more than 98 markup languages
+-------------------------------------------------------------------
+int a; - declaration
+a=10; - assigning statement
+int a=10; - initialization
+c=a+b;  - Processing / expression 
+
+Skipping statement:
+1. break 2. continue 3. goto 4. return
+----------------------------------------------------
+Keywords
+-> In c - 32 kw
+-> in java - initially 50 
+                   from version 8 added another 3 keywords named true , false , null (53)
+In this 53 2 keywords are reserved for future use in java
+1. goto 2. const
+----------------------------------------
+class Prg1
+{
+public static void main(String args[])
+{
+System.out.println("Welcome to java");
+}
+}
+
+/*
+class - Its a declaration keyword
+Prg1 - name of user defined class. Anyname can give except keyword
+public - Access specifer keyword
+              (Java has 4 access specifier 1. private 2. public 3. protected 4. default)
+static - non access specifer keyword
+void - data types
+main - Its method. And entry point of a program. 
+String - Predefined class . Can store more than one character
+              (In java always the predefined classes starts with capital letter)
+args[] - array object
+System - predefined class .
+                [String and System are stored in java.lang package]
+                java.lang is a default package. import is optional.
+out - Object of PrintStream 
+println - method of PrintStream
+*/
+
+javap java.io.PrintStream
+---------------------------------------
+Command to compile - javac Prg1.java
+If your compile , can get a class file
+A class file contains only byte code.
+-----------------------------------
+Feature
+1. Platform independent
+2. Object oriented
+3. Secured
+4. robust
+5. Multithreaded
+-----------------------------------
+class Prg2
+{
+public static void main(String args[])
+{ 
+int a=10;
+int b=20;
+a=a+b; // a - 30
+b=a-b; // b - 10
+a=a-b; // a -20
+System.out.println("a is : " + a);
+System.out.println("b is : " + b);
+}
+} 
+-------------------------------------------
+Ex : Swap 3 Nos without using extra variable
+------------------------------------------
+class Prg2
+{
+public static void main(String args[])
+{ 
+int a=10;
+int b=20;
+int c=30;
+a=a+b+c;  // a- 60
+b=a-b-c;  //
+c=a-b-c; 
+a=a-b-c;
+System.out.println("a is : " + a);
+System.out.println("b is : " + b);
+System.out.println("c is : " + c);
+}
+} 
+------------------------------------------
+class Prg3
+{
+public static void main(String args[])
+{ 
+int a=5;
+int b;
+System.out.println("a is : " + a);  // 5
+b=a++; // ; - terminator
+System.out.println("a is : " + a); // 6
+System.out.println("b is : " + b); // 5
+b=++a;
+System.out.println("a is : " + a); // 7
+System.out.println("b is : " + b); // 7
+b=a--;
+System.out.println("a is : " + a); // 6
+System.out.println("b is : " + b); // 7
+b=--a;
+System.out.println("a is : " + a); // 5
+System.out.println("b is : " + b); // 5
+}
+} 
+-----------------------------------------------
+// Reverse a number without using any for loop and any predefined function.
+// Note : Should use only one variable. May use N no of statements
+
+class Prg4
+{
+public static void main(String args[])
+{  
+int a=12345;
+System.out.print(a%10); // 5
+a=a/10; // 1234
+System.out.print(a%10); // 4
+a=a/10; // 123 
+System.out.print(a%10); // 3
+a=a/10; // 12 
+System.out.print(a%10); // 2
+a=a/10; // 1 
+System.out.print(a%10); // 1
+}
+}  
+----------------------------  
+class Prg5
+{
+public static void main(String args[])
+{  
+float pi=3.144f;
+int r=5;
+float area=pi*r*r;
+System.out.print("Area : " + area);   
+
+}
+}  
+
+// The default decimal type is double
+--------------------------------- 
+https://leetcode.com/
+
+class Solution {
+    public int bulbSwitch(int n) {
+        return (int) Math.sqrt(n);
+    }
+}
+
+// int - return type
+// (int) - convert from decimal to int
+--------------------------------- 
+In Java, the int data type is a 32-bit signed integer that has a range of -2,147,483,648 to 2,147,483,647
+--------------------------------
+  
+class Prg5
+{
+public static void main(String args[])
+{   
+int max1=Integer.MAX_VALUE;
+int min1=Integer.MIN_VALUE;
+
+System.out.print("Maximum Range : " + max1); 
+System.out.print("\nMinimum Range : " + min1);   
+}
+}  
+---------------------------- 
+class Prg5
+{
+public static void main(String args[])
+{    
+System.out.print("\nPower : " +   Math.pow(3, 3));   
+}
+}  
+-------------------
+class Solution {
+    public boolean isPowerOfThree(int n) {
+        return n > 0 && 1162261467 % n == 0;
+    }
+}
+-----------------------
+2769. Find the Maximum Achievable Number
+
+class Solution {
+    public int theMaximumAchievableX(int num, int t) {
+     return   num + 2 * t;
+    }
+}
+3+2*2
+-------------------------
+num = 3, t = 2
+---------------------
+https://shorturl.at/EfWF4
+---------------------
+LTS - Long Term support
+ version - 8 , 11 ,17,21, 24
+--------------------
+Father of Android
+When it invented
+Version names of android
+Latest Android version number and name
+------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

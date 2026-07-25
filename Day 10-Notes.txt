@@ -1,0 +1,246 @@
+String is a predefined class.
+java.lang package
+
+java.lang.String (version 1.0) - Immutable (Can't change in existing string)
+java.lang.StringBuilder (Version 1.5) - mutable
+java.lang.StringBuffer
+-----------------------------------------
+All the above three classes are final class.
+All three classes has toString() method
+Use below command to get info(available method , interface , class type , static function , constants , instance variable)  
+> javap java.lang.String
+> javap java.lang.StringBuffer
+------------------------------------------
+If a class name and method name are same the method is called as constructor.
+
+1. default
+2. parameterized
+----------------------------------------
+There are 9 constructor in  updated java version 17 
+----------------------------------------
+trim() method used to remove space before and after a sentence.
+It allows only one space in between words.
+------------------------------------------
+public class Main1 {
+    public static void main(String[] args) {
+    System.out.println(args[2].charAt(2));
+   }
+}
+-------------------------------------
+public class Main {
+    public static void main(String[] args) {
+	String ename="Vijaya Nagarajan";
+
+	String company="Zoho";
+	String dept="Java Developer";
+	String email="viji@zoho.com";
+	String password="Java@123";
+	String msg="Welcome to Java";
+	String filename="Resume.pdf";
+	String str1="    Vijaya Nagarajan    ";
+
+/*	// 1. length()
+	System.out.println("Length of name : " + ename.length());
+
+       // 2. trim()
+	System.out.println("Before trim :" + str1+ "- After trim :" + str1.trim());
+
+      // 3. toUpperCase()
+	System.out.println("Name in Capital :" + ename.toUpperCase());
+
+      // 4. toLowerCase()
+	System.out.println("Dept in Small :" + dept.toLowerCase());
+
+     // 5. charAt()
+	System.out.println("Character :" + ename.charAt(3));
+
+     // 6. substring
+	System.out.println("Substring I :" + email.substring(3));
+
+     // 7. substring
+	System.out.println("Substring II :" + email.substring(3,7)); 
+                                                          // 7 - count from first character
+
+    // 8.contains
+	System.out.println("Contains :" + msg.contains("Java")); 
+
+   // 9. startswith
+	System.out.println("Department :" + dept.startsWith("Ja")); 
+
+   // 10. endswith
+	System.out.println("Department :" + dept.endsWith("er")); 
+  	
+   // 13. compareTo
+	System.out.println("Compare To : " + "Narendra".compareTo("Surendra")); 
+
+   // 14. compareToIgnoreCase
+	System.out.println("Compare To : " + "NARENDRA".compareToIgnoreCase("narendra")); 
+
+    // 15. replace
+	System.out.println("Original : " + email + " - After replace : " + email.replace("zoho","amazon")); 
+
+    // 16. replace all 
+        String ip="http://127.0.0.1:5000/";
+	System.out.println("Original : " +  ip + " - After replace All: " + ip.replaceAll("/","-")); 
+
+     // 17. indexof
+	System.out.println("Index Of : " + email.indexOf("@")); // 4 
+
+     // 18. lastindexof
+	System.out.println("Last Index Of : " + ename.lastIndexOf("a"));  // 14
+     
+     // 19.concat
+	System.out.println("Concat : " + ename.concat(" - " + dept)); 
+ 
+     // 20. split
+     String arr[] = msg.split(" ");
+    for(String s:arr)
+	System.out.println(s);
+
+   // 21. join
+   String address= String.join("KLU\n","Computer Science\n", "Batch 2\n");
+	System.out.println(address); 
+    // 22. toCharArray
+    char c[]=company.toCharArray();
+     
+   for(char c1:c)
+     System.out.print(c1 + " - " );
+
+    // 23. repeat
+    System.out.println("Repeat :  " + "KLU ".repeat(5) );
+ */
+StringBuilder sb1=new StringBuilder("Java is easy . ");
+System.out.print(" Original String Builder " + sb1 );
+
+// 24. insert
+sb1.insert(5," Programming ");
+System.out.println("After insert : " + sb1 );
+   
+// 25. remove
+sb1.deleteCharAt(7);
+System.out.println("After remove : " + sb1 );
+
+// 26. append
+sb1.append(" James Goasling").append(" 1995 " );
+System.out.println("After append : " + sb1 );
+
+// 27.reverse
+sb1.reverse();
+System.out.println("After reverse : " + sb1 );
+}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+public class Main1 {
+    public static void main(String[] args) {
+    String uname="klu";
+    String pass="123";
+   // 11. equals
+  //  if(uname.equals("KLU") && pass.equals("123"))
+
+   // 12.equalsIgnoreCase
+  if(uname.equalsIgnoreCase("KLU") && pass.equalsIgnoreCase("123"))
+
+		System.out.println("Login Successful");
+   else
+		System.out.println("Invalid user and password");
+
+   }
+}
+*/
+
+/*
+public class Main1 {
+    public static void main(String[] args) {
+    String s1=new String("klu");
+    String s2=new String("klu");
+    String s3=s1;
+    System.out.println(s1==s2); // false - comparing reference
+    System.out.println(s1==s3); // true - 
+    System.out.println(s1.equals(s2)); // true
+
+   }
+}
+*/
+===============================
+// 4 digit OTP
+import java.util.Random;
+public class Main {
+    public static void main(String[] args) 
+{
+Random r=new Random();
+int otp= r.nextInt(9000)+1000;
+System.out.print("Otp is : " + otp);
+}
+}
+--------------------------
+// Password generation
+import java.util.Random;
+public class Main {
+public static void main(String[] args) 
+{
+Random r=new Random();
+String str1="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+
+String password="";
+for(int i=1;i<=6;i++)
+{
+password+=str1.charAt(r.nextInt(str1.length()));
+}
+System.out.println("New password is : " + password);
+}
+}
+-------------------------------------
+// Integer to Roman
+import java.util.Scanner;
+
+public class Main {
+public static void main(String[] args) 
+{ 
+String[] sym={"M","CM","D","CD","C","XC","L","XL","X","IX","V","IV","I"};
+int[] values={1000,900,500,400,100,90,50,40,10,9,5,4,1};
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter No : ");
+int no=sc.nextInt(); // 1991
+StringBuilder r=new StringBuilder();
+for(int i=0;i<values.length;i++) 
+{
+ while(no>=values[i])
+{
+	no-=values[i]; // 1991 - 1000 = 991 // 991 -900 = 91 
+	r.append(sym[i]); // MCM
+}
+}
+System.out.print("Roman is  : " + r);
+}
+}
+----------------------------------
+
+
+
+
+

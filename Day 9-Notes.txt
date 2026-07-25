@@ -1,0 +1,99 @@
+Data Structure
+--------------------------
+Data manipulations are called datastructure
+
+Handle data by sorting , searching , ordering  in effective manner
+-----------------------------------
+Sorting Vs Ordering
+
+Sorting - arrange data in asc or desc
+Ordering - arrange data by category.
+--------------------------------
+Types of DS 
+1. Linear - Handle data in horizontal or vertical
+2.Non-Linear  - Handle data by hierarchy.
+---------------------------------
+Google Map - Graph (To find shortest path)
+Social media - Tree - To find relationship between friends , Tag friend
+Folder - Tree
+SEO  - (Search Engine Optimization ) - Heap 
+Web application - Hash (Key , values)
+OS - Stack , Queue
+--------------------------------
+What is Algorithm ?
+Its Step by step instruction to solve a task or problem.
+-------------------------------
+Types of Algorithms:
+Sorting, searching, Tree, Greedy , Two Pointer, Kruskal algorithm, Divide and conquer , Graph , back tracking, dynamic programming (dp).
+-------------------------------
+Sorting - 
+1. Bubble 2. selection 3. shell 4. insertion, 5. merge 6 . quick 7. Heap  8. Bucket
+-------------------------------
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

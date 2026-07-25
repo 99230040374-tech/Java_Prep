@@ -1,0 +1,325 @@
+The latest version of Java is -25 
+Release on sep 2025
+---------------------------------------------------
+Control Statement
+1. Branching
+    1. If
+         1. if 2. if ... else  3. if... else if ... else if  4. if ...  if ...  else ... else
+    2. switch
+    3. conditional statement or Ternary statement (? :) 
+
+2. Looping
+    1. for 2. while 3. do
+---------------------------------------------
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter No : ");
+int no=sc.nextInt();
+
+if(no>=0 && no<10)
+	System.out.println("Single Digit : " + no);
+else if(no>=10 && no<100)
+	System.out.println("Double Digit : " + no);
+}
+}
+---------------------------------------- 
+ASCII - American Code for information Interchange
+ Every keys has an ascii code
+A - 65
+B - 66
+
+a - 97
+b - 98
+
+0 - 48
+1 - 49
+2 - 50
+------------------------
+Capital - 65 - 90
+Small   - 97 - 122
+Number - 48 - 57
+Null - 0
+Non printable characters - 1 to 31 (shift , ctrl, up/down/left/right arrow , caps lock , tab , function key etc ... )
+Space - 32 
+Symbols - 33 to 47 , 58 to 64 , 91 to 96 , 123 to 126
+From 128 - reserved extended ascii values.
+Total ascii - 256
+--------------------------
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter a Character : "); 
+char ch=sc.next().charAt(0); // To get input a single character
+int as=ch;
+System.out.println("Character is : " + ch + " - Ascii : " + as); 
+}
+}
+
+// sc.next(); get input as string format . Even its a single character
+------------------------------------------
+Test Case :
+Example 1: 
+input : K
+output : Capital Letter
+
+Example 2: 
+input : k
+output : Small Letter
+
+Example 3: 
+input : 7
+output : Number
+
+Example 4: 
+input : $
+output : Symbol
+
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter a Character : "); 
+char ch=sc.next().charAt(0); // To get input a single character
+int as=ch;
+if(as>=65 && as<=90)
+System.out.println("Character is : " + ch + " - Capital Letter"); 
+}
+}
+
+// sc.next(); get input as string format . Even its a single character
+-------------------------------
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter a  : ");  
+int a=sc.nextInt();
+
+System.out.print("Enter b  : ");  
+int b=sc.nextInt();
+
+System.out.print("Enter c  : ");  
+int c=sc.nextInt();
+
+if(a>b)
+{
+	if(a>c)
+		System.out.println("a is big");
+       else
+		System.out.println("c is big");
+}
+else
+{
+	if(b>c)
+		System.out.println("b is big");
+       else
+		System.out.println("c is big");
+}
+}
+}
+----------------------------------------------------
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter a  : ");  
+int a=sc.nextInt();
+
+System.out.print("Enter b  : ");  
+int b=sc.nextInt(); 
+
+System.out.println(a>b?"a is big":"b is big"); // Optimized code
+}
+}
+ 
+// ? True part : False Part
+-----------------------------------------
+Ex : Find biggest number from 3 without using && and the main logic statement should be in a single line.
+
+sout(a>b?a>c?"a is big":"c is big":b>c?"b is big":"c is big");
+-----------------------------------------
+Switch case Optimized logic:
+
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter a  : "); 
+char c=sc.next().charAt(0);
+switch(c)
+{
+case 'a': 
+case 'e': 
+case 'i':
+case 'o': 
+case 'u': 
+case 'A':
+case 'E': 
+case 'I': 
+case 'O':
+case 'U': 
+System.out.println("Vowel : " + c);
+break;
+default: 
+System.out.println("Not Vowel : " + c);
+break;
+}
+}
+} 
+-------------------------------
+Ex:
+input : April
+output : Summer
+
+input : November
+output : Winter
+
+input: July
+output : Rainy
+
+input : March
+output : Spring
+-----------------------
+If Vs Switch
+ > if checks the condition at the form of true or false
+> switch choose OPTIONS (can choose multiple options. that's why using break)
+> can use default any where within switch
+> but can't use else before if
+----------------------
+1523. Count Odd Numbers in an Interval Range
+
+class Solution {
+    public int countOdds(int low, int high) {
+        return (high+1)/2 - low/2;
+    }
+}
+----------------
+1025. Divisor Game
+
+0 < x < n 
+
+class Solution {
+    public boolean divisorGame(int n) {
+       return n%2==0; 
+    }
+}
+----------------
+2481. Minimum Cuts to Divide a Circle
+
+public int numberOfCuts(int n) {
+        if(n==1)
+            return 0;
+        return n%2==0?n/2:n;
+    }
+----------------
+2119. A Number After a Double Reversal
+
+class Solution {
+    public boolean isSameAfterReversals(int num) {
+        return num==0 || num%10 != 0;
+    }
+}
+-------------------------------------
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter a negative Number  : "); 
+int no=sc.nextInt(); 
+System.out.println("Absolute Value is : " + Math.abs(no));
+}
+} 
+------------------------------------
+LAKKIREDDY BHARATH KUMAR REDDY	-	99230040359@klu.ac.in
+----------------------------------
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.LocalDateTime;
+import java.time.Period;
+import java.time.format.DateTimeFormatter;
+import java.util.Scanner;
+class Main {
+    public static void main(String args[]) 
+   {
+        LocalDate da = LocalDate.now();
+        System.out.println("Current Date : " + da);
+        LocalTime curr = LocalTime.now();
+        System.out.println("Current Time : " + curr);
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter DOB (dd-MM-yyyy HH:mm): ");
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
+        LocalDateTime dt = LocalDateTime.parse(sc.nextLine(), formatter);
+        System.out.println("Date of Birth : " + dt); 
+        Period age = Period.between(dt.toLocalDate(), da);
+        System.out.println("Age : " + age.getYears() + " Years "   + age.getMonths() + " Months "   + age.getDays() + " Days"); 
+int dayslived= (age.getYears()*365) + (age.getMonths()*12) + age.getDays();
+
+    }}
+
+// days lived , hours lived , minutes lived , seconds lived
+
+ slepthours= hours lived - (hours lived * 6);
+sleptdays = slepthours/24;
+sleptminutes = slepthours*60
+
+
+To retire logic
+> first get the date 60 years from your DOB
+> subtract this with currentdate - to get days to retire
+> the n *24 to get  hours to retire
+> with this * 60 to get minutes to retire
+---------------------------------
+codedpad.com
+Geethika_548
+---------------------------------
+
+
+https://shorturl.at/k7Zbd
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+

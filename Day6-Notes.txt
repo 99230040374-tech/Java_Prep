@@ -1,0 +1,459 @@
+https://meet.google.com/eup-tknd-yhg
+-----------------------------------------
+Bell Number
+
+It count the number of ways to divide a set.
+
+no = 3
+Real time example : {A,B,C}
+
+1. One team - {A,B,C}
+2. Two team - {A},{B,C}
+3. Two team - {A,B} , {C}
+4. Two team - {A,C},{B}
+5. Three team - {A},{B},{C}  
+
+Bell Number - 5
+--------------------------
+no = 4
+
+1 Team (1 way)
+{A, B, C, D}
+
+2 Teams (7 ways)
+2. {A}, {B, C, D}
+3. {B}, {A, C, D}
+4. {C}, {A, B, D}
+5. {D}, {A, B, C}
+6. {A, B}, {C, D}
+7. {A, C}, {B, D}
+8. {A, D}, {B, C}
+
+3 Teams (6 ways)
+9. {A}, {B}, {C, D}
+10. {A}, {C}, {B, D}
+11. {A}, {D}, {B, C}
+12. {B}, {C}, {A, D}
+13. {B}, {D}, {A, C}
+14. {C}, {D}, {A, B}
+
+4 Teams (1 way)
+15. {A}, {B}, {C}, {D}
+
+Answer
+
+Bell Number(4) = 15
+--------------------------------
+Formula
+bell[i][0]= bell[i-1][i-1];
+bell[i][i] = bell[i-1][j-1] + bell[i][j-1];
+
+1 
+1 2
+2 3 5
+5 7 10 15
+15 20 27 37 52
+
+import java.util.Scanner;
+public class Codechef {
+    public static void main(String[] args) 
+    {
+        Scanner sc = new Scanner(System.in);
+        int n=sc.nextInt();     
+            int[][] bell = new int[n+1][n+1];
+ 	    bell[0][0] =1;
+
+	for(int i=1;i<=n;i++)
+	{
+		bell[i][0]=bell[i-1][i-1];
+		for(int j=1;j<=i;j++)
+		{
+		bell[i][j] = bell[i-1][j-1]+bell[i][j-1];
+               }
+        }
+ 	for(int i=0;i<=n;i++)
+		System.out.print(bell[i][0] + ",");
+    }
+}
+--------------------------------
+Conway's look and see sequence
+
+1
+11
+21
+1211
+111221
+312211
+
+1. Read the number of terms (n).
+2. Initialize term = "1".
+3. Repeat from i = 0 to n-1.
+4. Print the current term.
+5. Create an empty string next.
+6. Traverse each character of term.
+7. Count consecutive identical characters.
+8. Append count followed by the character to next.
+9. Continue until the entire term is processed.
+10. Set term = next.
+11. Repeat until all n terms are printed.
+12. End.
+
+Solution:
+import java.util.Scanner;
+public class Codechef {
+    public static void main(String[] args) 
+    {
+        Scanner sc = new Scanner(System.in);
+	System.out.print("Enter Number : ");
+        int n=sc.nextInt();      // Step 1
+	String term="1";  // Step 2
+	for(int i=0;i<n;i++) // Step 3
+	{
+	System.out.println(term);  // Step 4
+	StringBuilder next=new StringBuilder(); // Step 5
+	int j=0;
+	while(j<term.length()) // Step 6
+	{
+	char ch=term.charAt(j);
+	int count=1; 
+	while(j+1<term.length() && term.charAt(j+1)==ch)  // Checking duplicate
+	{
+	count++; // Step 7
+	j++;
+	}
+	next.append(count).append(ch); // Step 8
+	j++;
+	}
+	term=next.toString(); // Step 9
+	}
+          
+    }
+}
+----------------------------------------
+18. Square free Number
+
+This number is not divisible by any perfect square greater than 1.
+
+Perfect Square : 4 - 2^2 , 9 - 3^3, 16 - 4^4 , 25 - 5^5 , 36 - 6^6
+Example 1 : no = 10
+10%4 = 2 X
+10%9 = 1 X
+
+10 is perfect square free no.
+
+Example 2: no=12
+12%4==0 not square free number
+
+Example 3: no =18
+18%4 == 2
+18%9== 0 not square free no.
+
+Logic steps:
+Step 1: read number
+Step 2: Start from i=2
+Step 3: calculate i*i
+Step 4: Check whether n is divisible by i*i
+              > if yes it is not square free no
+              > if no it is square free no
+Step 5: continue until i*i less than n
+
+Solution:
+import java.util.Scanner;
+public class Codechef {
+    public static void main(String[] args) 
+    {
+        Scanner sc = new Scanner(System.in);
+	System.out.print("Enter Number : ");
+        int n=sc.nextInt( 	);      // Step 1
+	
+	for(int num=1;num<=n;num++)
+	{
+	  boolean flag=true;
+	if(num>0)
+	{
+	for(int i=2;i*i<=num;i++) // Step 2
+	{
+		if(num%(i*i) == 0) // Step 3
+		flag=false;
+		break; // Step 4
+	}}
+	else
+	{
+	flag=false;
+	}
+	if(flag)
+		System.out.print(num+ " ");
+    }
+}}
+------------------------------------
+19. Repunit Numbers
+
+The number should contain only one's\
+
+Examples:
+1 - ru
+11 - ru
+11111 - ru
+121111 - not ru
+
+Solution:
+
+import java.util.Scanner;
+public class Codechef {
+    public static void main(String[] args) 
+    {
+        Scanner sc = new Scanner(System.in);
+	System.out.print("Enter Number : ");
+    
+	int n=sc.nextInt();
+	int a=0;
+	for(int i=1;i<=n;i++)
+	{
+	a=a*10+1; // main logic
+	System.out.println(a+ " ");
+	}
+}}
+---------------------------------
+
+
+
+
+
+
+
+
+
+
+
+import java.util.Scanner;
+public class Codechef {
+    public static void main(String[] args) 
+    {
+        Scanner sc = new Scanner(System.in); 
+    	int arr[][]=new int[3][3];
+
+	for(int i=0;i<3;i++)
+ 	{
+		for(int j=0;j<3;j++)
+		{
+		arr[i][j]=sc.nextInt();
+		}
+	}
+	int sum=0;
+       for(int i=0;i<3;i++)
+	{
+	sum=sum+arr[0][i];
+	}
+
+       boolean magic=true;
+	for(int i=0;i<3;i++)
+ 	{
+	int row=0,col=0;
+		for(int j=0;j<3;j++)
+		{
+		row+=arr[i][j];
+		col+=arr[j][i];
+		}
+		if(row !=sum || col !=sum)
+		{
+			magic=false;
+			break;
+		}
+	}
+	
+	if(magic)
+	{
+	System.out.println("Matrix is magic");
+	}
+	else
+	{
+	System.out.println("Matrix is not magic");
+	}
+}}
+================================================
+Niven Number (Harshad Number)
+
+Given number should be divisible by sum of digits  
+18 - 1 + 8 = 9 (18%9==0) - Niven Number
+12 - 1 + 2 = 3 (12%3==0) - Niven Number
+20 - 2 + 0 = 2 (20%2==0) - Niven Number
+
+
+import java.util.Scanner;
+public class Codechef {
+    public static void main(String[] args) 
+    {
+        Scanner sc = new Scanner(System.in); 
+    	int no=sc.nextInt();
+	for(int num=1;num<=no;num++)
+ 	{
+		int temp=num, sum=0;
+		while(temp>0)
+		{
+		sum=sum+temp%10;
+		temp=temp/10;
+		}
+		if(sum != 0 && num%sum==0)
+			System.out.print(num + " ");
+	}
+}}
+------------------------------------------------------------
+Sylvester sequence
+
+Formula
+Multiply all previous number + 1  
+
+2+1 			= 3
+2*3 + 1 		= 7
+2*3*7 + 1 		= 43
+2*3*7*43+1	= 1807
+
+2  3  7 43 1807 ....
+
+Solution:
+import java.util.Scanner;
+public class Codechef {
+    public static void main(String[] args) 
+    {
+        Scanner sc = new Scanner(System.in); 
+    	int no=sc.nextInt();
+	long[] terms=new long[no];
+	terms[0] = 2;
+
+	System.out.print(terms[0]+" ");
+	for(int i=1;i<no;i++)
+	{
+	long product=1;
+		for(int j=0;j<i;j++)
+		{
+		product*=terms[j];
+		}
+		terms[i] = product+1;
+		System.out.print( terms[i]+"  ");
+	}
+}}
+-----------------------------------
+23. Automorphic Number
+
+A number square ends with given number is called Automorphic number.
+
+5	-	25 - (Ends with Square)
+6	-	36 - (Ends with Square)
+25	-	625 - (Ends with Square)
+
+Solution:
+import java.util.Scanner;
+public class Codechef {
+    public static void main(String[] args) 
+    {
+        Scanner sc = new Scanner(System.in); 
+    	int no=sc.nextInt();
+	 
+	int sq=no*no;
+
+ 	if(no%10==sq%10)
+		System.out.println(no + " is automorphic no" );
+	else
+		System.out.println(no + " is not automorphic no" );		
+	
+}}
+-------------------------------
+Ex 24: Buzz Number
+------------------------------
+Ex 25: Happy Number
+---------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

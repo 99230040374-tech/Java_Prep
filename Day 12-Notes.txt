@@ -1,0 +1,242 @@
+static is a keyword
+-----------------------------------
+4 types of storage classes in c
+
+1. auto 2. static 3. extern 4. register
+----------------------------------
+Can use storage classes to any variables.
+Its depends on memory storage
+---------------------------------
+Java support only static.
+In java
+> we can use static before a variable, a method , a class , a block.
+> static can maintain a value or method through out the program.
+> A static method can use only static variable.
+> A static class can use only static methods.
+> we can access static method and variable without creating object.
+-------------------------------
+In JVM has two types memory
+
+1. stack
+2. heap
+
+all commands , methods, variables , blocks first enter into stack memory.
+---------------------------------------- 
+Why always static block executes first?
+
+> static method, static variable , instance method and instance variable can create reference in the heap memory. 
+>A static block can't create, since there is no any identification to a static block, 
+> That's why its enter into stack memory execute and exit from stack memory.
+-------------------------------------------------------- 
+What is recursion?
+A function call itself.
+-------------------------------
+Factorial using recursion.
+
+import java.util.Scanner;
+public class Main {
+static int fact (int n) // 5 - 4 - 3 - 2 - 1
+{
+if(n==1)
+	return 1;
+return n*fact(n-1);
+}
+public static void main(String[] args) // Entry point
+{ 
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter No : ");
+int no=sc.nextInt(); // 5
+System.out.print("Factorial : " +fact(no));
+}
+}
+-------------------------------
+// Sum of natural numbers using recursion
+import java.util.Scanner;
+public class Main {
+static int sum (int n) 
+{
+if(n==0)
+	return 0;
+return n+sum(n-1);
+}
+public static void main(String[] args) 
+{ 
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter No : ");
+int no=sc.nextInt(); // 5
+System.out.print("Sum : " +sum(no));
+}
+}
+-----------------------------------------------
+Use of recursion:
+
+> No need use looping
+> Code is optimize
+> Speed execution.
+
+Disadvantage:
+> Consume more memory
+-------------------------------------
+Ex:
+Print given number in descending order  without using loop.
+input : 10
+Output : 10 9 8 7 6 5 4 3 2 1
+
+// Print number in Ascending order using recursion
+import java.util.Scanner;
+public class Main {
+static void print (int n) 
+{
+if(n==0)
+	return ;
+print(n-1);
+System.out.print(n + " ");
+}
+public static void main(String[] args) 
+{ 
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter No : ");
+int no=sc.nextInt(); // 5
+print(no);
+}
+}
+------------------------------------
+// Power of a number using recursion
+import java.util.Scanner;
+public class Main {
+static int power (int base, int exp) 
+{
+if(exp==0)
+	return 1;
+return base*power(base,exp-1); 
+}
+public static void main(String[] args) 
+{ 
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter No : ");
+int no=sc.nextInt(); 
+System.out.print("Enter Exponential value : ");
+int exp=sc.nextInt(); 
+System.out.println("Power is : " + power(no,exp));
+}
+}
+--------------------------------------------
+// Reverse a string using recursion
+import java.util.Scanner;
+public class Main {
+static void reverse (String str) 
+{
+if(str.length()==0)
+	return ;
+System.out.print(str.charAt(str.length()-1));
+reverse (str.substring(0,str.length()-1)); 
+}
+public static void main(String[] args) 
+{ 
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter a String : ");
+String str=sc.next(); 
+reverse(str);
+}
+}
+-----------------------------------
+// Count digits using recursion
+import java.util.Scanner;
+public class Main {
+static int count (int no) 
+{
+if(no==0)
+    return 0;
+return 1+count(no/10); 
+}
+public static void main(String[] args) 
+{ 
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter No : ");
+int no=sc.nextInt(); 
+System.out.println(count(no));
+}
+}
+----------------------------------
+// Sum of digits using recursion
+import java.util.Scanner;
+public class Main {
+static int sumdigit (int no) 
+{
+if(no==0)
+    return 0;
+return (no%10)+sumdigit(no/10); 
+}
+public static void main(String[] args) 
+{ 
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter No : ");
+int no=sc.nextInt(); 
+System.out.println(sumdigit(no));
+}
+}
+--------------------------------------------
+// Find GCD using recursion
+import java.util.Scanner;
+public class Main {
+static int gcd (int a,int b) 
+{
+if(b==0)
+    return a;
+return gcd(b,a%b); 
+}
+public static void main(String[] args) 
+{ 
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter a : ");
+int a=sc.nextInt(); 
+System.out.print("Enter b: ");
+int b=sc.nextInt(); 
+System.out.println(gcd(a,b));
+}
+}
+======================================
+codedpad.com
+july14
+----------------------------
+codedpad.com
+ques
+---------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
